@@ -11,8 +11,8 @@ import argparse, base64, bisect, html, json, os, pathlib, shutil, subprocess, sy
 
 GLYPHS = {"comma": ",", "period": ".", "question": "?", "exclamation": "!", "colon": ":", "semicolon": ";", "dash": "—",
           "hyphen": "-", "ellipsis": "…", "quote": "”", "apostrophe": "’", "parenthesis": ")"}
-W, H, LEFT, X0, X1 = 1080, 1350, 84, 188, 1004  # page, margin, and where rows start and end
-TOP, BOTTOM, GAP = 178, 1250, 38                # first row, last row, and the space for silent years
+W, H, LEFT, X0, X1 = 1080, 1350, 84, 188, 994  # page, margin, and where rows start and end
+TOP, BOTTOM, GAP = 174, 1191, 38                # first row, last row, and the space for silent years
 PAPER, INK, SOFT, RED = "#F3EDE2", "#1C1A17", "#7A7064", "#E1381B"
 CHROMES = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge",
            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -63,11 +63,11 @@ svg {{ display: block; font-family: "EB Garamond", serif; font-variant-numeric: 
 .gap {{ fill: {SOFT}; font-size: 17px; font-style: italic; text-anchor: start; }}
 </style></head><body><svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <rect width="{W}" height="{H}" fill="{PAPER}"/>
-<text class="title" x="{LEFT}" y="112">{html.escape(title)}</text>
+<text class="title" x="{LEFT}" y="108">{html.escape(title)}</text>
 <g class="marks">{"".join(marks)}</g>
 <g class="picked halo">{"".join(picked)}</g>
 <g class="picked">{"".join(picked)}</g>
-<text class="note" x="{LEFT}" y="{H - 48}">{html.escape(credit)}</text>
+<text class="note" x="{LEFT}" y="{H - 89.5}">{html.escape(credit)}</text>
 </svg></body></html>"""
 
 
