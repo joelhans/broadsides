@@ -59,7 +59,7 @@ svg {{ display: block; font-family: "EB Garamond", serif; font-variant-numeric: 
 .marks {{ fill: {INK}; font-size: {19 * k * tight:.1f}px; text-anchor: middle; }}
 .picked {{ fill: {RED}; font-size: {50 * k * tight:.1f}px; font-weight: 800; text-anchor: middle; }}
 .halo {{ stroke: {PAPER}; stroke-width: {6 * k:.1f}px; stroke-linejoin: round; }}
-.year {{ font-size: 21px; text-anchor: start; }}
+.year {{ font-size: {min(21, 1.25 * pitch):.1f}px; text-anchor: start; }}
 .gap {{ fill: {SOFT}; font-size: 17px; font-style: italic; text-anchor: start; }}
 </style></head><body><svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <rect width="{W}" height="{H}" fill="{PAPER}"/>

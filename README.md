@@ -10,13 +10,13 @@ The scripts are plain Python 3.10 or later with nothing to install. Drawing a PN
 
 Strip the stories down to their punctuation, line them up by year, and see what changes.
 
-![Fifty-nine stories by Joel Hans, one per row, with colons in vermilion](punctuation/example/print.png)
+![Sixty-nine stories by Joel Hans, one per row, with colons in vermilion](punctuation/example/print.png)
 
 `analyze.py` counts and locates every mark. `draw.py` sets those marks in type. The example holds mark positions, not stories, so anyone can redraw it:
 
 ```bash
 python3 punctuation/draw.py punctuation/example/marks.json \
-  --title "16 years and 59 short stories in punctuation" --credit "joelhans.com/stories"
+  --title "16 years and 69 short stories in punctuation" --credit "joelhans.com/stories"
 ```
 
 Try `--mark hyphen`, or any other mark, or `--mark none` to leave them all black. Rows are all one width; `--to-scale` makes each as long as its story, so the longest story spans the page. The image lands in `out/punctuation/print.png`.
