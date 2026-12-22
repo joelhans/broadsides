@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Count and locate every punctuation mark in a folder of stories.
 
-    python3 analyze.py [corpus/stories] [--out out] [--split YEAR] [--check]
+    python3 punctuation/analyze.py [corpus/stories] [--out out/punctuation] [--split YEAR] [--check]
 
 Reads one Markdown or text file per story, in filename order. Writes to --out:
   marks.json   mark positions for draw.py (titles and numbers, no story text)
@@ -36,18 +36,19 @@ PERMUTATIONS, SEED = 10000, 0
 
 
 def load(folder):
-    stories, missing = [], []
+    stories, missing, undated = [], [], []
     for path in sorted(p for p in folder.iterdir() if p.suffix in (".md", ".txt")):
         m = re.match(r"---\n(.*?)\n---\n?(.*)", path.read_text(encoding="utf-8"), re.S)
         if not m:
             sys.exit(f"{path}: needs a header with title and year between two --- lines")
         head = dict(re.split(r":\s*", line, maxsplit=1) for line in m[1].splitlines() if ":" in line)
-        if not head.get("title") or not head.get("year", "").isdigit():
-            sys.exit(f"{path}: the header needs a title and a four-digit year")
-        story = dict(title=head["title"], year=int(head["year"]), text=m[2])
-        (stories if m[2].strip() else missing).append(story)
+        title, year = head.get("title"), head.get("year", "").strip()
+        if not title or (year and not year.isdigit()):
+            sys.exit(f"{path}: the header needs a title, and a four-digit year or a blank one")
+        story = dict(title=title, year=int(year or 0), text=m[2])
+        (missing if not m[2].strip() else stories if year else undated).append(story)
     stories.sort(key=lambda s: s["year"])  # stable, so filename order holds within a year
-    return stories, missing
+    return stories, missing, undated
 
 
 def measure(text):
@@ -102,13 +103,13 @@ def widest_gap(years):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("corpus", nargs="?", default="corpus/stories", type=pathlib.Path)
-    ap.add_argument("--out", default="out", type=pathlib.Path)
+    ap.add_argument("--out", default="out/punctuation", type=pathlib.Path)
     ap.add_argument("--split", type=int, metavar="YEAR", help="last early year (default: before the longest gap)")
     ap.add_argument("--check", action="store_true", help="recount every mark a second way")
     a = ap.parse_args()
     if not a.corpus.is_dir():
         sys.exit(f"{a.corpus} is not a folder. See the README for how to lay out a corpus.")
-    stories, missing = load(a.corpus)
+    stories, missing, undated = load(a.corpus)
     years = [s["year"] for s in stories]
     if len(set(years)) < 2:
         sys.exit("Need stories from at least two different years.")
@@ -153,10 +154,11 @@ def main():
         print(f"{r['mark']:12}{r['total']:>7}{r['early_stories_using']:>12}{r['late_stories_using']:>11}"
               f"{r['early_median_per_1k']:>14.1f}{r['late_median_per_1k']:>13.1f}{r['spearman_rho']:>7.2f}{r['permutation_p']:>8.4f}")
     print("\nMedians are marks per 1,000 words, one vote per story.")
-    if missing:
-        print(f"\n{len(missing)} files have no text yet:")
-        for s in missing:
-            print(f"  {s['year']}  {s['title']}")
+    for lacking, group in (("text", missing), ("year", undated)):
+        if group:
+            print(f"\nLeft out, no {lacking} yet:")
+            for s in group:
+                print(f"  {s['year'] or '    '}  {s['title']}")
     if a.check:
         bad = [(s["title"], k, len(s["marks"][k]), recount(s["text"], k)) for s in stories for k in MARKS
                if len(s["marks"][k]) != recount(s["text"], k)]

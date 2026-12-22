@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Set every punctuation mark in type, one story per row, one mark picked out in vermilion.
 
-    python3 draw.py [out/marks.json] [--out out/print.png] [--mark colon]
+    python3 punctuation/draw.py [out/punctuation/marks.json] [--out out/punctuation/print.png] [--mark colon]
                     [--title "A decade in punctuation"] [--credit "Your Name"]
 
 Writes a 2160x2700 PNG (4:5) through Chrome, plus the HTML page it was made from.
@@ -51,7 +51,7 @@ def page(data, mark, title, credit):
     after = f"since {years[n]}" if silent else f"after {split}"
     faces = "".join(
         f'@font-face{{font-family:"EB Garamond";font-style:{style};font-weight:400 800;src:url(data:font/ttf;base64,'
-        f'{base64.b64encode((pathlib.Path(__file__).parent / "fonts" / f).read_bytes()).decode()})}}'
+        f'{base64.b64encode((pathlib.Path(__file__).parents[1] / "fonts" / f).read_bytes()).decode()})}}'
         for style, f in (("normal", "EBGaramond.ttf"), ("italic", "EBGaramond-Italic.ttf")))
     return f"""<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(title)}</title><style>
 {faces}
@@ -77,8 +77,8 @@ svg {{ display: block; font-family: "EB Garamond", serif; font-variant-numeric: 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("marks", nargs="?", default="out/marks.json", type=pathlib.Path)
-    ap.add_argument("--out", default="out/print.png", type=pathlib.Path)
+    ap.add_argument("marks", nargs="?", default="out/punctuation/marks.json", type=pathlib.Path)
+    ap.add_argument("--out", default="out/punctuation/print.png", type=pathlib.Path)
     ap.add_argument("--mark", default="colon", choices=GLYPHS, help="the mark to pick out in vermilion")
     ap.add_argument("--title", default="A decade in punctuation")
     ap.add_argument("--credit", default="")
