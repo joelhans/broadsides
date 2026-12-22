@@ -15,10 +15,11 @@ Strip the stories down to their punctuation, line them up by year, and see what 
 `analyze.py` counts and locates every mark. `draw.py` sets those marks in type. The example holds mark positions, not stories, so anyone can redraw it:
 
 ```bash
-python3 punctuation/draw.py punctuation/example/marks.json --credit "Joel Hans · joelhans.com"
+python3 punctuation/draw.py punctuation/example/marks.json \
+  --title "16 years and 66 short stories in punctuation" --credit "joelhans.com/stories"
 ```
 
-Try `--mark dash`, or any other mark. The image lands in `out/punctuation/print.png`.
+Try `--mark hyphen`, or any other mark, or `--mark none` to leave them all black. The image lands in `out/punctuation/print.png`.
 
 What counts:
 

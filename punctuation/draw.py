@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Set every punctuation mark in type, one story per row, one mark picked out in vermilion.
+"""Set every punctuation mark in type, one story per row, one mark picked out in vermilion (or none).
 
     python3 punctuation/draw.py [out/punctuation/marks.json] [--out out/punctuation/print.png] [--mark colon]
                     [--title "A decade in punctuation"] [--credit "Your Name"]
@@ -46,9 +46,12 @@ def page(data, mark, title, credit):
                 (picked if on else marks).append(
                     f'<text x="{x:.1f}" y="{y + (10 if on else 6) * k:.1f}">{html.escape(GLYPHS[name])}</text>')
         y += pitch
-    used = [sum(bool(s["marks"][mark]) for s in part) for part in (stories[:n], stories[n:])]
+    used = [sum(bool(s["marks"].get(mark)) for s in part) for part in (stories[:n], stories[n:])]
     share = lambda u, total: f"all {total}" if u == total else f"{u} of {total}"
     after = f"since {years[n]}" if silent else f"after {split}"
+    note = "" if mark == "none" else (
+        f'<text class="note" x="{LEFT}" y="176"><tspan fill="{RED}">{NAMES.get(mark, mark.title() + "s")}</tspan> appear in '
+        f'{share(used[0], n)} stories through {split}, and in {share(used[1], len(stories) - n)} {after}.</text>')
     faces = "".join(
         f'@font-face{{font-family:"EB Garamond";font-style:{style};font-weight:400 800;src:url(data:font/ttf;base64,'
         f'{base64.b64encode((pathlib.Path(__file__).parents[1] / "fonts" / f).read_bytes()).decode()})}}'
@@ -67,8 +70,8 @@ svg {{ display: block; font-family: "EB Garamond", serif; font-variant-numeric: 
 </style></head><body><svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <rect width="{W}" height="{H}" fill="{PAPER}"/>
 <text class="title" x="{LEFT}" y="112">{html.escape(title)}</text>
-<text class="note" x="{LEFT}" y="150">Every mark of punctuation in {len(stories)} short stories, set where it falls. One story per row.</text>
-<text class="note" x="{LEFT}" y="176"><tspan fill="{RED}">{NAMES.get(mark, mark.title() + "s")}</tspan> appear in {share(used[0], n)} stories through {split}, and in {share(used[1], len(stories) - n)} {after}.</text>
+<text class="note" x="{LEFT}" y="150">Every mark of punctuation, set where it falls. One story per row.</text>
+{note}
 <g class="marks">{"".join(marks)}</g>
 <g class="picked">{"".join(picked)}</g>
 <text class="note" x="{LEFT}" y="{H - 48}">{html.escape(credit)}</text>
@@ -79,7 +82,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("marks", nargs="?", default="out/punctuation/marks.json", type=pathlib.Path)
     ap.add_argument("--out", default="out/punctuation/print.png", type=pathlib.Path)
-    ap.add_argument("--mark", default="colon", choices=GLYPHS, help="the mark to pick out in vermilion")
+    ap.add_argument("--mark", default="colon", choices=[*GLYPHS, "none"], help="the mark to pick out in vermilion")
     ap.add_argument("--title", default="A decade in punctuation")
     ap.add_argument("--credit", default="")
     a = ap.parse_args()
