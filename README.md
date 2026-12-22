@@ -10,7 +10,7 @@ The scripts are plain Python 3.10 or later with nothing to install. Drawing a PN
 
 Strip the stories down to their punctuation, line them up by year, and see what changes.
 
-![Fifty-three stories by Joel Hans, one per row, with colons in vermilion](punctuation/example/print.png)
+![Sixty-two stories by Joel Hans, one per row, with colons in vermilion](punctuation/example/print.png)
 
 `analyze.py` counts and locates every mark. `draw.py` sets those marks in type. The example holds mark positions, not stories, so anyone can redraw it:
 
