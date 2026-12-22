@@ -19,7 +19,7 @@ python3 punctuation/draw.py punctuation/example/marks.json \
   --title "16 years and 66 short stories in punctuation" --credit "joelhans.com/stories"
 ```
 
-Try `--mark hyphen`, or any other mark, or `--mark none` to leave them all black. The image lands in `out/punctuation/print.png`.
+Try `--mark hyphen`, or any other mark, or `--mark none` to leave them all black. Rows are all one width; `--to-scale` makes each as long as its story, so the longest story spans the page. The image lands in `out/punctuation/print.png`.
 
 What counts:
 
